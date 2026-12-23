@@ -1,26 +1,99 @@
-@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap");
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Namibian flag */
+  --blue: #003580;
+  --red: #d21034;
+  --green: #009543;
+  --sun: #ffce00;
+  --ink: #0c1f42;
+  --bg: #ffffff;
+  --card: #ffffff;
+  --muted: #4f5d73;
+  --line: #dbe2ec;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+a { color: inherit; text-decoration: none; }
+input, select, button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+.bar, main { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+.bar { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+.bar nav { display: flex; gap: 16px; align-items: center; }
+.logo { font-size: 1.4rem; font-weight: 800; color: var(--blue); }
+
+.btn {
+  display: inline-block;
+  background: var(--sun);
+  color: var(--ink);
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 8px;
+}
+
+.hero { background: var(--blue); color: #fff; border-radius: 16px; padding: 32px 20px 48px; position: relative; overflow: hidden; }
+/* red band with white borders over green, as on the flag */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 24px;
+  background: linear-gradient(#fff 0 4px, var(--red) 4px 12px, #fff 12px 16px, var(--green) 16px);
+}
+.hero h1 { font-size: clamp(2.2rem, 8vw, 4rem); font-weight: 800; line-height: 1.05; }
+.search { display: grid; gap: 8px; margin: 24px 0 16px; }
+.search input, .search select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+}
+.assistant { text-decoration: underline; }
+
+.chips { display: flex; gap: 8px; overflow-x: auto; padding: 20px 4px; }
+.chips button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--card);
+  cursor: pointer;
+}
+.chips button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+
+h2 { font-size: 1.5rem; margin-bottom: 12px; }
+.grid { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.grid a { display: flex; flex-direction: column; height: 100%; }
+.photo {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  background: var(--line);
+  color: var(--muted);
+}
+.grid strong { color: var(--red); }
+.grid small, .empty { color: var(--muted); }
+
+.sell { margin: 40px 0; padding: 24px 0; border-top: 4px solid var(--red); }
+.sell p { margin-bottom: 16px; }
+
+@media (min-width: 720px) {
+  .search { grid-template-columns: 1fr 220px; }
+  .hero { padding: 56px 48px 72px; }
+  .grid { grid-template-columns: repeat(4, 1fr); }
 }
